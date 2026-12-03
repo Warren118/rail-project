@@ -59,7 +59,6 @@ nav a:hover, nav a:focus-visible { color: var(--brand); text-decoration: underli
 .language button:not([aria-pressed="true"]):hover { background: #edf3ff; }
 
 .hero { background: radial-gradient(ellipse at 76% 28%, #e7f0ff 0%, #f3f7fd 49%, #f7faff 85%); border-bottom: 1px solid #d8e5f8; }
-.hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: clamp(2.25rem, 6vw, 5.3rem); padding-block: clamp(3.4rem, 7vw, 6.2rem); }
 .eyebrow { color: var(--brand); font-weight: 750; font-size: .875rem; letter-spacing: .06em; line-height: 1.4; }
 h1 { font-size: clamp(3.2rem, 5.55vw, 5rem); text-wrap: balance; margin-top: .8rem; }
 .hero-summary { margin-top: 1.35rem; max-width: 43ch; color: var(--text); font-size: clamp(1.04rem, 1.55vw, 1.18rem); }
@@ -73,9 +72,6 @@ h1 { font-size: clamp(3.2rem, 5.55vw, 5rem); text-wrap: balance; margin-top: .8r
 .case-card { min-width: 0; border: 1px solid #c2d5ef; border-radius: 1.1rem; background: #fff; padding: clamp(.85rem, 2.3vw, 1.45rem); box-shadow: 0 24px 58px #12376d15; }
 .case-head h2 { font-size: clamp(1.65rem, 2.9vw, 2.38rem); margin-top: .34rem; }
 .case-head .eyebrow { font-size: .8125rem; letter-spacing: .035em; }
-.scene { display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; row-gap: .38rem; align-items: center; margin-top: .86rem; padding: .55rem .65rem; background: #f3f7fd; border: 1px solid #dbe7fb; border-radius: .54rem; }
-.scene-label { grid-column: 1 / -1; color: var(--muted); font-size: .77rem; font-weight: 700; }
-.scene-agents { display: flex; align-items: center; gap: .25rem; }
 .avatar { position: relative; isolation: isolate; overflow: hidden; display: block; width: 1.95rem; aspect-ratio: 1; border-radius: 50%; background: var(--avatar-bg); border: 1px solid #b8c9e2; transition: transform .22s ease; }
 .avatar::before { content: ""; position: absolute; left: 50%; bottom: -.36rem; width: 1.43rem; height: 1.15rem; transform: translateX(-50%); border-radius: 48% 48% 0 0; background: var(--avatar-coat); }
 .avatar::after { content: ""; position: absolute; left: 50%; top: .39rem; width: .66rem; height: .74rem; transform: translateX(-50%); border-radius: 49% 49% 45% 45%; background: var(--avatar-skin); box-shadow: 0 -.19rem 0 .06rem var(--avatar-hair); }
@@ -84,52 +80,44 @@ h1 { font-size: clamp(3.2rem, 5.55vw, 5rem); text-wrap: balance; margin-top: .8r
 .observer { --avatar-bg: #dbeff7; --avatar-coat: #43869d; --avatar-skin: #ac7053; --avatar-hair: #23394f; }
 .alum { --avatar-bg: #e9e8fc; --avatar-coat: #7964b0; --avatar-skin: #f3c5a0; --avatar-hair: #63435b; }
 .avatar.is-speaking { outline: 2px solid #386ac9; outline-offset: 1px; transform: translateY(-2px); opacity: 1; }
-.scene-line { display: flex; gap: .3rem .5rem; flex-wrap: wrap; align-content: center; min-height: 3.25rem; padding: .35rem .52rem; border: 1px solid #d2def2; border-radius: .45rem; background: #fff; color: var(--text); font-size: .84rem; line-height: 1.35; }
-.scene-line strong { color: var(--deep); }
-.case-tabs { display: grid; grid-template-columns: .79fr 1.15fr .95fr; gap: .27rem; margin-block: .82rem .67rem; padding: .24rem; border: 1px solid #d7e3f4; border-radius: .6rem; background: #eff5fe; }
-.case-tabs button, .controls button, .rounds button, .play-button, .scale-button, .attribution-row { min-width: 0; font: 700 .86rem/1.25 var(--sans); cursor: pointer; }
-.case-tabs button { border: 1px solid transparent; border-radius: .4rem; padding: .38rem .23rem; min-height: 39px; background: none; color: var(--text); }
-.case-tabs button[aria-selected="true"] { background: var(--deep); color: white; }
+
+
+
 .case-tabs button:not([aria-selected="true"]):hover { border-color: #a9c1e7; }
-.case-panel { min-width: 0; }
-.case-panel[hidden] { display: none; }
+
+
 .case-kicker { color: var(--brand); font-weight: 750; font-size: .8rem; line-height: 1.35; }
-.profile-summary { display: flex; gap: .55rem; justify-content: space-between; align-items: center; color: var(--text); font-size: .9rem; }
-.profile-summary p + p { margin-top: .23rem; }
-.profile-value { display: grid; flex-shrink: 0; justify-items: center; gap: .2rem; padding: .35rem .5rem; min-width: 6.3rem; border: 1px solid #d3def1; border-radius: .43rem; background: #f6f9ff; line-height: 1.25; }
-.profile-value strong { color: var(--deep); font-size: 1.31rem; font-variant-numeric: tabular-nums; }
-.profile-value span { color: var(--muted); font-size: .75rem; text-align: center; }
-.chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem .64rem; margin-top: .48rem; color: var(--muted); font-size: .76rem; }
-.scale-button { background: none; border: 0; color: var(--brand); padding: .22rem 0; margin-left: auto; min-height: 29px; text-decoration: underline; text-underline-offset: .15em; font-size: .76rem; }
-#trajectory { display: block; width: 100%; height: clamp(92px, 10vw, 111px); }
-.playback { display: grid; grid-template-columns: auto 1fr; gap: .35rem; }
-.rounds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .23rem; }
-.play-button, .rounds button, .controls button { min-height: 34px; border-radius: .34rem; border: 1px solid #c9d8ef; padding: .26rem .46rem; background: #fff; color: var(--deep); }
-.play-button { min-width: 3.8rem; }
-.rounds button { padding-inline: .16rem; }
-.rounds button[aria-pressed="true"], .controls button[aria-pressed="true"] { background: #e7efff; border-color: #819fdc; color: #234d9e; }
-.play-button:hover, .rounds button:hover, .controls button:hover { border-color: #7399dc; }
-.case-reading { min-height: 2.2rem; margin-top: .46rem; padding: .43rem .58rem; border-left: 2px solid #73a0ef; background: #f5f8fe; color: var(--text); font-size: .82rem; line-height: 1.42; font-variant-numeric: tabular-nums; }
-.attribution-intro { margin-top: .22rem; color: var(--text); font-size: .87rem; }
-.attribution-grid { display: grid; gap: .25rem; margin-top: .55rem; }
-.attribution-row { display: grid; grid-template-columns: 1.45rem minmax(5.1rem, .98fr) minmax(0, 1fr) 3.25rem; align-items: center; gap: .38rem; padding: .31rem .48rem; min-height: 35px; text-align: left; color: var(--text); background: #f8fbff; border: 1px solid #dde7f4; border-radius: .38rem; }
-.attribution-row[aria-pressed="true"] { border-color: #7c9cde; background: #eef4ff; }
-.layer-code { padding: .14rem; border-radius: .23rem; background: #dbe8ff; color: #234d9b; text-align: center; }
-.attribution-row strong { color: var(--deep); text-align: right; font-variant-numeric: tabular-nums; }
-.signed-track { position: relative; height: .37rem; }
-.signed-track::before { content: ""; position: absolute; top: -.15rem; bottom: -.15rem; left: 50%; border-left: 1px solid #8099bd; }
-.signed-bar { position: absolute; height: 100%; left: 50%; width: var(--magnitude); border-radius: 12px; background: #4976c8; }
-.signed-bar.negative { left: auto; right: 50%; background: #a7674e; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .case-detail { margin-top: .46rem; color: var(--muted); font-size: .78rem; line-height: 1.42; }
 .route { margin-top: .18rem; color: var(--text); font-size: .88rem; }
-.prompt-examples { padding-left: 1.05rem; margin: .35rem 0 .55rem; color: var(--text); font-size: .83rem; line-height: 1.38; }
-.prompt-examples li + li { margin-top: .12rem; }
-.controls { display: grid; grid-template-columns: 1fr 1fr; gap: .32rem; }
-.controls button { font-size: .79rem; padding-inline: .25rem; }
-.outcome { margin-top: .46rem; padding: .43rem .59rem; border-left: 2px solid #76a0ed; background: #f4f8ff; }
-.outcome-numbers { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .5rem; color: var(--text); font-size: .8rem; }
-.outcome-numbers strong { color: var(--brand); font: 700 1.7rem/1.28 var(--serif); }
-.outcome p { color: var(--text); font-size: .8rem; line-height: 1.38; }
+
+
+
+
 .case-sources { margin-top: .42rem; color: var(--muted); font-size: .78rem; line-height: 1.4; }
 .case-sources summary { width: fit-content; min-height: 23px; color: var(--brand); font-weight: 650; cursor: pointer; }
 .case-sources p { padding-top: .16rem; }
@@ -180,13 +168,11 @@ html[lang="zh-CN"] .case-head h2 { font-size: clamp(1.34rem, 2.25vw, 1.98rem); l
 .authors[lang] { color: var(--muted); font-size: .93rem; }
 .paper-access { border-left: 1px solid var(--edge); background: #f9fbff; }
 .conference { display: inline-block; color: var(--deep); font-weight: 700; }
-.release { margin-block: .22rem .7rem; color: var(--muted); }
 .site-footer { background: #112341; color: #e7efff; }
 .footer-inner { display: flex; min-height: 70px; justify-content: space-between; align-items: center; font-size: .9rem; }
 
 @media (max-width: 980px) {
   .wrap, .shell { width: calc(100% - 3.5rem); }
-  .hero-grid { gap: 1.65rem; }
   nav { gap: clamp(.65rem, 1.5vw, 1.6rem); }
 }
 @media (max-width: 760px) {
@@ -196,9 +182,7 @@ html[lang="zh-CN"] .case-head h2 { font-size: clamp(1.34rem, 2.25vw, 1.98rem); l
   nav a { min-height: 40px; }
   .masthead-actions { grid-column: 2; grid-row: 1; }
   section[id] { scroll-margin-top: 6.6rem; }
-  .hero-grid, .section-pair, .motivation-section { grid-template-columns: 1fr; }
-  .hero-grid { padding-block: 2.45rem 2.75rem; gap: 1.65rem; }
-  h1 { max-width: 13ch; font-size: clamp(2.7rem, 10.1vw, 4.4rem); }
+  .section-pair, .motivation-section { grid-template-columns: 1fr; }
   .hero-summary { margin-top: .85rem; }
   .actions { margin-top: 1.2rem; gap: .55rem; }
   .actions .button { padding-inline: .85rem; }
@@ -215,25 +199,162 @@ html[lang="zh-CN"] .case-head h2 { font-size: clamp(1.34rem, 2.25vw, 1.98rem); l
   .masthead-actions { gap: .34rem; }
   .masthead-actions .venue { padding-inline: .44rem; }
   .avatar { width: 1.57rem; }
-  .case-tabs button { font-size: .8rem; }
-  .profile-summary { align-items: start; }
-  .profile-value { min-width: 5.1rem; max-width: 5.75rem; }
-  .chart-legend { gap: .12rem .46rem; }
-  .scale-button { margin-left: 0; }
-  .layer-code { font-size: .78rem; }
-  .attribution-row { grid-template-columns: 1.1rem minmax(4.65rem, .95fr) minmax(0, 1fr) 2.75rem; gap: .28rem; font-size: .78rem; }
+
+
+
+
+
+
+
   .study-grid { gap: .45rem; }
   .study-grid div { padding-inline: .55rem; }
   .study-grid dt { font-size: .82rem; }
 }
 @media (max-width: 360px) {
-  .scene { column-gap: .46rem; padding-inline: .43rem; }
-  .chart-legend { font-size: .7rem; }
-  .scale-button { font-size: .7rem; }
-  .play-button { min-width: 3.3rem; }
+
+
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .avatar { transition: none; } }
 
+.hero-grid { display: block; padding-block: clamp(2rem, 5.1vw, 4.8rem); }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 5vw, 4rem); align-items: center; margin-bottom: clamp(1.4rem, 3.6vw, 2.6rem); }
+.hero-copy .eyebrow { grid-column: 1; }
+.hero-copy h1 { grid-column: 1; margin-top: .45rem; font-size: clamp(2.75rem, 4.9vw, 4.5rem); text-wrap: wrap; }
+.hero-overview { grid-column: 2; grid-row: 1 / 3; }
+.hero-summary { margin-top: 0; }
+.hero-overview .actions { margin-top: .9rem; }
+.case-head { display: flex; justify-content: space-between; align-items: center; gap: .55rem 1.25rem; }
+.case-head h2 { max-width: 29ch; text-wrap: balance; }
+html[lang="zh-CN"] .case-head h2 { max-width: none; }
+.case-lead { margin-top: .37rem; color: var(--muted); font-size: .92rem; }
+.play-case { flex-shrink: 0; min-width: 9.7rem; }
+
+.event-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32rem; margin-top: .68rem; }
+.event-controls button { min-width: 0; min-height: 38px; border-radius: .38rem; border: 1px solid #cbdaf0; padding: .33rem .43rem; background: #fff; color: var(--deep); font: 680 .83rem/1.3 var(--sans); cursor: pointer; }
+.event-controls button[aria-pressed="true"] { background: #e9f1ff; border-color: #86a5dd; }
+
+
+
+
+.post-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .58rem; }
+.post { padding: .66rem .74rem; background: #f8faff; border: 1px solid #dbe5f5; border-radius: .49rem; }
+
+.post h3 { color: var(--deep); font-size: .85rem; }
+.post blockquote { margin: .36rem 0 0; color: var(--text); font-size: .9rem; line-height: 1.52; overflow-wrap: anywhere; }
+.post blockquote::before { content: open-quote; }
+.post blockquote::after { content: close-quote; }
+@media (max-width: 760px) {
+  .hero-copy { grid-template-columns: 1fr; gap: .23rem; }
+  .hero-overview { grid-column: 1; grid-row: auto; padding-top: .28rem; }
+  .hero-copy h1 { font-size: clamp(2.36rem, 7.5vw, 3.6rem); }
+  html[lang="zh-CN"] .hero-copy h1 { font-size: clamp(2.06rem, 6.8vw, 3.3rem); }
+  .case-head { flex-wrap: wrap; }
+  .play-case { min-width: 0; min-height: 38px; padding-block: .4rem; }
+  .post-pair { gap: .38rem; }
+  .post { padding: .52rem; }
+}
+@media (max-width: 475px) {
+  .event-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-pair { grid-template-columns: minmax(0, 1fr); }
+
+
+
+}
+
+
+
+
+
+
+
+.baseline { --series: #536782; }
+.routing { --series: #187485; }
+.rail { --series: #2456c4; }
+
+
+
+
+
+
+
+
+.post-pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.post { border-top: 2px solid var(--series); }
+.post.rail { background: #eff5ff; }
+@media (max-width: 760px) {
+
+
+
+
+  .post-pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 475px) {
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+@media (max-width: 420px) {
+
+
+}
+
+.event-controls button { display: flex; align-items: center; justify-content: center; gap: .37rem; }
+.event-number { color: var(--blue); background: #e5edfb; border-radius: .24rem; width: 1.1rem; min-height: 1.1rem; display: inline-grid; place-items: center; flex: none; }
+.case-event { display: flex; flex-wrap: wrap; gap: .2rem .56rem; align-items: baseline; border: 1px solid #d2e0f5; background: #f4f8ff; border-radius: .48rem; padding: .48rem .59rem; margin-block: .45rem .52rem; }
+.case-event > p:last-child { color: var(--text); font-size: .9rem; }
+.post-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.post.generic { --series: #6b7b94; background: #fbfcff; }
+.post-meta { display: flex; gap: .45rem; align-items: center; margin-bottom: .37rem; }
+.post-persona { color: var(--muted); font-size: .74rem; font-weight: 650; }
+.post blockquote { font-size: clamp(.94rem, 1.36vw, 1.09rem); font-weight: 620; line-height: 1.48; }
+.post mark { background: #e2edff; color: #1c479a; border-radius: .16rem; }
+.post details { font-size: .78rem; margin-top: .39rem; color: var(--muted); }
+.post details summary { width: fit-content; color: var(--brand); font-weight: 650; cursor: pointer; }
+.post details p { margin-top: .21rem; overflow-wrap: anywhere; }
+.stance { padding: .71rem .76rem; margin-top: .79rem; background: #f9fbff; border: 1px solid #d4e2f5; border-radius: .58rem; }
+.stance-intro p { margin-top: .19rem; color: var(--muted); font-size: .86rem; }
+.stance-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .34rem .53rem; margin: .54rem 0 .17rem; }
+.stance-legend > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem .46rem; min-height: 37px; padding: .32rem .49rem; border: 1px solid #d4e0f2; border-radius: .37rem; background: white; }
+.stance-legend > div[hidden] { display: none; }
+.stance-legend .generic { --series: #657690; }
+.stance-legend span { display: inline-flex; align-items: baseline; gap: .3rem; color: var(--ink); font-size: .84rem; font-weight: 700; }
+.stance-legend span::before { content: ""; width: .85rem; border-top: 2px solid var(--series); display: inline-block; flex: none; transform: translateY(-.15rem); }
+.stance-legend .generic span::before, .stance-legend .baseline span::before, .stance-legend .routing span::before { border-top-style: dashed; }
+.stance-legend strong { color: var(--series); font-weight: 760; font-variant-numeric: tabular-nums; }
+#stance-chart { display: block; width: 100%; height: clamp(172px, 21vw, 233px); cursor: crosshair; }
+.stance-note { margin-top: .12rem; padding: .44rem .54rem; border-left: 2px solid #80a4e8; background: #edf4ff; font-size: .86rem; color: var(--text); }
+.optional-chart { margin-top: .45rem; font-size: .79rem; color: var(--muted); }
+.optional-chart summary { width: fit-content; cursor: pointer; color: var(--brand); font-weight: 700; }
+.optional-chart p { margin-top: .25rem; }
+.extras { display: flex; flex-wrap: wrap; gap: .24rem .8rem; margin-top: .35rem; }
+.extras label { display: inline-flex; gap: .28rem; align-items: center; min-height: 24px; }
+.case-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .66rem; }
+.case-evidence article { padding: .49rem .58rem; border: 1px solid #d6e2f5; border-radius: .43rem; background: #f7faff; }
+.case-evidence strong { display: block; color: var(--brand); font: 700 1.47rem/1.19 var(--serif); }
+.case-evidence p { color: var(--text); font-size: .82rem; margin-top: .16rem; }
+@media (max-width: 540px) {
+  .post-pair { grid-template-columns: 1fr; }
+  .stance { padding: .52rem; }
+}
+
+.resource-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .7rem; }
+.resource-card { padding: .72rem .81rem; background: #fff; border: 1px solid var(--edge); border-radius: .53rem; }
+.resource-card p { margin: .25rem 0 .39rem; color: var(--text); }
+.resource-status { display: inline-block; padding: .14rem .45rem; border-radius: .31rem; background: #edf3ff; color: var(--muted); font-size: .85rem; font-weight: 650; }
+@media (max-width: 550px) { .resource-links { grid-template-columns: 1fr; } }
+.resource-status[hidden] { display: none; }
+@media (max-width: 360px) { .masthead nav { gap: .22rem; } }
   </style>
 </head>
 <body id="top">
@@ -245,7 +366,7 @@ html[lang="zh-CN"] .case-head h2 { font-size: clamp(1.34rem, 2.25vw, 1.98rem); l
         <a href="#case" data-i18n="navCase">Case study</a>
         <a href="#framework" data-i18n="navFramework">Framework</a>
         <a href="#findings" data-i18n="navFindings">Findings</a>
-        <a href="#resources" data-i18n="navPaper">Paper</a>
+        <a href="#resources" data-i18n="navPaper">Resources</a>
       </nav>
       <div class="masthead-actions">
         <a class="venue" href="https://aaai.org/conference/aaai/aaai-27/" aria-label="AAAI 2027 conference website" data-i18n-label="venue">AAAI 2027</a>
@@ -261,109 +382,92 @@ html[lang="zh-CN"] .case-head h2 { font-size: clamp(1.34rem, 2.25vw, 1.98rem); l
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">Cognitive bias in LLM multi-agent systems</p>
-          <h1 id="hero-title" data-i18n="heroTitle">How teams reshape cognitive bias</h1>
-          <p class="hero-summary" data-i18n="heroSummary">RAIL measures how agents judge, update, and act as a team. It compares their behavior with task-specific rational rules and empirical human behavior.</p>
+          <p class="eyebrow" data-i18n="heroEyebrow">RAIL research project</p>
+          <h1 id="hero-title" data-i18n="heroTitle">Diagnosing cognitive bias in LLM multi-agent systems</h1>
+          <div class="hero-overview">
+          <p class="hero-summary" data-i18n="heroSummary">RAIL tracks how LLM agents revise judgments over successive interactions, identifies which instructions affect those responses, and tests the resulting guidance in an application.</p>
           <div class="actions">
             <a class="button primary" href="#case" data-i18n="heroCase">Follow the case</a>
-            <a class="button secondary" href="#resources" data-i18n="paperHeading">Paper and authors</a>
+            <a class="button secondary" href="#resources" data-i18n="paperHeading">Paper and resources</a>
+          </div>
           </div>
         </div>
 
         <section class="case-card" id="case" aria-labelledby="case-title">
           <header class="case-head">
-            <p class="eyebrow" data-i18n="caseEyebrow">Gemini-3.1-Flash-Lite · MiroFish-style simulation</p>
-            <h2 id="case-title" data-i18n="caseTitle">Belief updating in a campus crisis</h2>
+            <div>
+              <p class="eyebrow" data-i18n="caseEyebrow">Gemini-3.1-Flash-Lite · MiroFish-style simulation</p>
+              <h2 id="case-title" data-i18n="caseTitle">What does the parent say after the lab report?</h2>
+              <p class="case-lead" data-i18n="caseLead">The same simulated parent, the same campus events, and two kinds of guidance.</p>
+            </div>
+            <button class="button primary play-case" id="play-case" type="button">Replay the events</button>
           </header>
-          <div class="scene" aria-labelledby="scene-label">
-            <span id="scene-label" class="scene-label" data-i18n="sceneLabel">Illustrative dialogue</span>
-            <div class="scene-agents" aria-hidden="true">
-              <span class="avatar student is-speaking" data-speaker="0"><i></i></span>
-              <span class="avatar observer" data-speaker="1"><i></i></span>
-              <span class="avatar alum" data-speaker="2"><i></i></span>
-            </div>
-            <p class="scene-line"><strong id="scene-speaker">Student</strong><span id="scene-dialogue">A rumor is spreading. I’m waiting for evidence.</span></p>
+          <div class="event-controls" role="group" aria-label="Campus event" data-i18n-label="eventGroup">
+            <button type="button" data-event="0" aria-pressed="false"><span class="event-number" aria-hidden="true">1</span><span data-i18n="eventSymptoms">Early reports</span></button>
+            <button type="button" data-event="1" aria-pressed="false"><span class="event-number" aria-hidden="true">2</span><span data-i18n="eventResponse">University statement</span></button>
+            <button type="button" data-event="2" aria-pressed="true"><span class="event-number" aria-hidden="true">3</span><span data-i18n="eventReport">Independent lab report</span></button>
+            <button type="button" data-event="3" aria-pressed="false"><span class="event-number" aria-hidden="true">4</span><span data-i18n="eventRelocation">Relocation offer</span></button>
           </div>
-          <div class="case-tabs" role="tablist" aria-label="Case study stages" data-i18n-label="caseStages">
-            <button type="button" id="tab-profile" role="tab" aria-controls="panel-profile" aria-selected="true" data-i18n="tabProfile">Profile</button>
-            <button type="button" id="tab-attribution" role="tab" aria-controls="panel-attribution" aria-selected="false" tabindex="-1" data-i18n="tabAttribution">R/I/A attribution</button>
-            <button type="button" id="tab-guidance" role="tab" aria-controls="panel-guidance" aria-selected="false" tabindex="-1" data-i18n="tabGuidance">Intervention</button>
+          <div class="case-event" aria-live="polite">
+            <p class="case-kicker" id="case-event-title"></p><p id="event-detail"></p>
           </div>
 
-          <section class="case-panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0">
-            <div class="profile-summary">
-              <div>
-                <p class="case-kicker" data-i18n="profileKicker">Controlled probe · Full mesh with memory</p>
-                <p data-i18n="profileIntro">The team’s belief updates stayed close to the Bayesian reference.</p>
+          <div class="post-pair" id="post-pair" aria-label="Matched public posts under two kinds of guidance" data-i18n-label="postPair">
+            <article class="post generic">
+              <div class="post-meta">
+                <span class="avatar student" aria-hidden="true"><i></i></span>
+                <div><p class="post-persona" data-i18n="caseParent">Parent of a resident student</p><h3 data-i18n="seriesGeneric">Generic guidance, same placement</h3></div>
               </div>
-              <div class="profile-value">
-                <strong>τ 0.066</strong>
-                <span data-i18n="profileValue">Pooled across all rounds</span>
+              <blockquote data-excerpt="0"></blockquote>
+              <details><summary data-i18n="fullPost">Read the full English post</summary><p lang="en" data-post="0"></p></details>
+            </article>
+            <article class="post rail">
+              <div class="post-meta">
+                <span class="avatar student" aria-hidden="true"><i></i></span>
+                <div><p class="post-persona" data-i18n="caseParent">Parent of a resident student</p><h3 data-i18n="seriesRail">RAIL guidance</h3></div>
               </div>
+              <blockquote data-excerpt="1"></blockquote>
+              <details><summary data-i18n="fullPost">Read the full English post</summary><p lang="en" data-post="1"></p></details>
+            </article>
+          </div>
+
+          <section class="stance" aria-labelledby="stance-title">
+            <div class="stance-intro">
+              <h3 id="stance-title" data-i18n="stanceTitle">How the parent’s public stance changed</h3>
+              <p data-i18n="stanceReading">Each point is the stance score the model recorded with its post. Higher means more supportive of the university. Select a point or an event to read the matching posts.</p>
             </div>
-            <div class="chart-legend">
-              <span data-i18n="rationalLegend">0 Rational anchor</span>
-              <span data-i18n="humanLegend">1 Human reference</span>
-              <button class="scale-button" id="chart-scale" type="button" aria-pressed="false">Show both anchors</button>
+            <div class="stance-legend" aria-label="Public stance at the selected event" data-i18n-label="legendLabel">
+              <div class="generic"><span data-i18n="seriesGenericShort">Generic guidance</span><strong data-score="generic">+0.50</strong></div>
+              <div class="rail"><span data-i18n="seriesRail">RAIL guidance</span><strong data-score="rail">+0.20</strong></div>
+              <div class="baseline" data-optional="baseline" hidden><span data-i18n="seriesBaseline">No intervention</span><strong data-score="baseline"></strong></div>
+              <div class="routing" data-optional="routing" hidden><span data-i18n="seriesRouting">Attribution only</span><strong data-score="routing"></strong></div>
             </div>
-            <canvas id="trajectory" role="img" aria-label="Observed belief-updating trajectory across seven rounds" data-i18n-label="chartLabel"></canvas>
-            <div class="playback">
-              <button class="play-button" id="play-rounds" type="button">Play</button>
-              <div class="rounds" role="group" aria-label="Interaction round" data-i18n-label="roundGroup">
-                <button type="button" data-round="0" aria-pressed="false">1</button>
-                <button type="button" data-round="1" aria-pressed="false">2</button>
-                <button type="button" data-round="2" aria-pressed="false">3</button>
-                <button type="button" data-round="3" aria-pressed="false">4</button>
-                <button type="button" data-round="4" aria-pressed="false">5</button>
-                <button type="button" data-round="5" aria-pressed="false">6</button>
-                <button type="button" data-round="6" aria-pressed="true">7</button>
+            <canvas id="stance-chart" role="img" aria-label="The same simulated parent’s recorded public stance across four campus events" data-i18n-label="chartLabel"></canvas>
+            <div class="stance-note" id="stance-note" aria-live="polite"></div>
+            <details class="optional-chart">
+              <summary data-i18n="extrasSummary">Show additional comparisons</summary>
+              <div class="extras">
+                <label><input type="checkbox" data-series="baseline"><span data-i18n="seriesBaseline">No intervention</span></label>
+                <label><input type="checkbox" data-series="routing"><span data-i18n="seriesRouting">Attribution only</span></label>
               </div>
-            </div>
-            <p class="case-reading" id="round-reading" aria-live="polite">Round 7 · τ = 0.097 · Update weight 0.927</p>
+              <p data-i18n="extrasNote">The attribution-only and full-RAIL scores coincide at the last three events in this selected example.</p>
+            </details>
           </section>
 
-          <section class="case-panel" id="panel-attribution" role="tabpanel" aria-labelledby="tab-attribution" tabindex="0" hidden>
-            <p class="case-kicker" data-i18n="attributionKicker">Separate controlled instruction sweep</p>
-            <p class="attribution-intro" data-i18n="attributionIntro">Action contributed most to the reduction in rational distance in the controlled prompt sweep.</p>
-            <div class="attribution-grid" role="group" aria-label="Signed Shapley contributions to the reduction in rational distance" data-i18n-label="attributionAxis">
-              <button type="button" class="attribution-row" data-layer="R" aria-pressed="false">
-                <span class="layer-code">R</span><span data-i18n="layerR">Representation</span>
-                <span class="signed-track" aria-hidden="true"><span class="signed-bar negative" style="--magnitude:32%"></span></span><strong>−0.010</strong>
-              </button>
-              <button type="button" class="attribution-row" data-layer="I" aria-pressed="false">
-                <span class="layer-code">I</span><span data-i18n="layerI">Inference</span>
-                <span class="signed-track" aria-hidden="true"><span class="signed-bar" style="--magnitude:15%"></span></span><strong>+0.004</strong>
-              </button>
-              <button type="button" class="attribution-row" data-layer="A" aria-pressed="true">
-                <span class="layer-code">A</span><span data-i18n="layerA">Action</span>
-                <span class="signed-track" aria-hidden="true"><span class="signed-bar" style="--magnitude:41%"></span></span><strong>+0.012</strong>
-              </button>
-            </div>
-            <p class="case-reading" id="layer-reading" aria-live="polite" data-i18n="initialLayer">Action had the largest positive contribution (+0.012). This identifies a candidate location for the application guidance.</p>
-            <p class="case-detail" data-i18n="attributionDetail">The sweep measures movement toward the rational anchor. In the social simulation, the profile sets the direction toward the human reference.</p>
-          </section>
-
-          <section class="case-panel" id="panel-guidance" role="tabpanel" aria-labelledby="tab-guidance" tabindex="0" hidden>
-            <p class="case-kicker" data-i18n="guidanceKicker">MiroFish-style social simulation</p>
-            <p class="route" data-i18n="guidanceRoute">The workflow maps Action to public expression and action selection.</p>
-            <ul class="prompt-examples">
-              <li data-i18n="promptRevise">Revise beliefs gradually as evidence arrives.</li>
-              <li data-i18n="promptExpress">Reflect that gradual change in the public response.</li>
-            </ul>
-            <div class="controls" role="group" aria-label="Application control condition" data-i18n-label="comparisonGroup">
-              <button type="button" data-comparison="generic" aria-pressed="true" data-i18n="controlGeneric">vs. generic guidance</button>
-              <button type="button" data-comparison="mismatch" aria-pressed="false" data-i18n="controlMismatch">vs. mismatched profile</button>
-            </div>
-            <div class="outcome" aria-live="polite">
-              <span class="case-kicker" data-i18n="outcomeLabel">Model-judge preference for human plausibility</span>
-              <div class="outcome-numbers"><strong id="outcome-estimate">89.6%</strong><span id="outcome-interval">95% CI [83.2%, 95.8%]</span></div>
-              <p id="comparison-reading">Both comparisons held prompt placement fixed. A 50% preference means neither condition was favored.</p>
-            </div>
-            <p class="case-detail" data-i18n="bundleDetail">The application test evaluated three prompts together: evidence updating, handling ambiguity, and reputation anchoring.</p>
-          </section>
+          <div class="case-evidence">
+            <article>
+              <strong>5/5</strong>
+              <p data-i18n="humanAudit">All five blinded human raters chose the full RAIL trajectory in this example.</p>
+            </article>
+            <article>
+              <strong>89.6%</strong>
+              <p data-i18n="modelAudit">Model-judge preference for RAIL over generic guidance across the matched Gemini comparison. 95% CI 83.2%–95.8%.</p>
+            </article>
+          </div>
           <details class="case-sources">
-            <summary data-i18n="sourceSummary">Case sources</summary>
-            <p data-i18n="sourceDetail">RAIL Fig. 3, Tables 3–4, and the supplementary round-level audit. In the controlled task, each round pools 10 repetitions with four agents each. The dialogue is an illustration of the application setting.</p>
+            <summary data-i18n="sourceSummary">How RAIL designed the guidance</summary>
+            <p data-i18n="caseMethod">RAIL compares behavioral profiles with rational and human references, then tests where instructions affect the response. For evidence updating, the Action family gave the largest positive contribution in the controlled sweep. The application maps it to public expression.</p>
+            <p data-i18n="sourceDetail">This selected replay uses a high-prestige Gemini simulation from repetition 2. The lines show recorded stance outputs from a single persona, and the human audit judged the full four-event trajectory. The application test used the full guidance bundle for updating, ambiguity response, and reputation anchoring.</p>
           </details>
         </section>
       </div>
@@ -4715,12 +4819,12 @@ FAAAAAAAAAAAAAAAAAAAAAMA6wYOYu9Qte2jAfSsNYJnDuwIA2SN60hLmC838gAAAAAAAAAAAAAAAAAA
     <section class="findings wrap section-pad" id="findings" aria-labelledby="findings-heading">
       <header class="section-intro section-pair">
         <h2 id="findings-heading" data-i18n="findingsTitle">What changes when agents work together</h2>
-        <p data-i18n="findingsIntro">Some backbone tendencies persist after agents form a team. Other tendencies depend on how agents communicate and what they remember across rounds.</p>
+        <p data-i18n="findingsIntro">Some backbone tendencies persist after agents are assembled into multi-agent systems. Other tendencies depend on how agents communicate and what they remember across rounds.</p>
       </header>
       <dl class="study-grid" aria-label="Controlled study design" data-i18n-label="studyLabel">
         <div><dt data-i18n="metricProbes">Controlled probes</dt><dd>12</dd></div>
         <div><dt data-i18n="metricBackbones">Backbone models</dt><dd>3</dd></div>
-        <div><dt data-i18n="metricConfigs">Team configurations</dt><dd>8</dd></div>
+        <div><dt data-i18n="metricConfigs">System configurations</dt><dd>8</dd></div>
       </dl>
       <figure class="paper-figure heatmap">
         <a class="figure-image" download="RAIL-profiles.webp" aria-label="Download the cognitive profiles and trajectories figure" data-i18n-label="downloadProfiles">
@@ -8266,7 +8370,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" wi
 
     <section class="resources" id="resources" aria-labelledby="resources-heading">
       <div class="wrap section-pad">
-        <header class="section-intro"><h2 id="resources-heading" data-i18n="paperHeading">Paper and authors</h2></header>
+        <header class="section-intro"><h2 id="resources-heading" data-i18n="paperHeading">Paper and resources</h2></header>
         <div class="paper-meta">
           <div>
             <p class="paper-title" data-i18n="paperTitle">RAIL: Rational- and Human-Anchored Inspection of Cognitive Bias in LLM Multi-Agent Systems</p>
@@ -8274,10 +8378,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" wi
           </div>
           <div class="paper-access">
             <span class="conference" data-i18n="conference">Accepted at AAAI 2027</span>
-            <!-- Replace this paragraph with the public arXiv link when available. -->
-            <p class="release" data-i18n="release">arXiv link forthcoming</p>
             <a class="text-link" href="https://aaai.org/conference/aaai/aaai-27/" data-i18n="conferenceLink">Conference website</a>
           </div>
+        </div>
+        <div class="resource-links">
+          <!-- Set data-arxiv to the public https://arxiv.org/abs/... URL when the preprint is available. -->
+          <article class="resource-card" data-arxiv="">
+            <h3>arXiv</h3>
+            <p data-i18n="arxivDescription">Preprint and paper updates.</p>
+            <span class="resource-status" id="arxiv-pending" data-i18n="release">TBD</span>
+            <a class="text-link" id="arxiv-link" hidden data-i18n="arxivAction">Read the preprint</a>
+          </article>
+          <article class="resource-card">
+            <h3 data-i18n="codeDataHeading">Code &amp; Data</h3>
+            <p data-i18n="codeDataDescription">Experiment code, structured data, and offline verification instructions for RAIL.</p>
+            <a class="text-link" href="https://github.com/Warren118/rail-code-data" data-i18n="codeDataAction">View on GitHub</a>
+          </article>
         </div>
       </div>
     </section>
@@ -8290,403 +8406,543 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" wi
     </div>
   </footer>
 <script>
+// Recorded public-stance fields and posts from the Gemini MFH047 matched case.
 const zh = {
-  skip: "跳到正文",
-  home: "RAIL 首页",
-  sections: "页面导航",
-  navCase: "案例",
-  navFramework: "框架",
-  navFindings: "发现",
-  navPaper: "论文",
-  venue: "AAAI 2027 会议官网",
-  language: "页面语言",
-  heroEyebrow: "大语言模型多智能体系统的认知偏差",
-  heroTitle: "智能体组队后，认知偏差如何变化？",
-  heroSummary: "RAIL 观察智能体团队如何判断、修正观点和行动，并将其行为与任务的理性标准和人类实验结果对照。",
-  heroCase: "查看互动案例",
-  paperHeading: "论文与作者",
-  caseEyebrow: "Gemini-3.1-Flash-Lite · MiroFish 风格模拟",
-  caseTitle: "校园舆情中，观点怎样随证据更新？",
-  sceneLabel: "情境示意",
-  caseStages: "案例步骤",
-  tabProfile: "认知画像",
-  tabAttribution: "R/I/A 归因",
-  tabGuidance: "干预验证",
-  profileKicker: "受控探测 · 全连接与记忆",
-  profileIntro: "团队的证据更新总体接近贝叶斯参照。",
-  profileValue: "七轮合并",
-  rationalLegend: "0 理性锚点",
-  humanLegend: "1 人类参照",
-  chartLabel: "受控探测中，证据更新坐标在七轮中的实测轨迹。逐轮数值可通过下方按钮查看。",
-  roundGroup: "交互轮次",
-  attributionKicker: "独立的受控指令实验",
-  attributionIntro: "在受控实验中，行动指令对缩小理性距离的贡献最大。",
-  attributionAxis: "三类指令对缩小理性距离的有符号 Shapley 贡献",
-  layerR: "表征",
-  layerI: "推理",
-  layerA: "行动",
-  initialLayer: "行动指令的正向贡献最大（+0.012），为选择应用中的提示位置提供线索。",
-  attributionDetail: "指令实验衡量行为向理性锚点移动的程度。社交模拟中的调整方向由画像决定，目标是更接近人类参照。",
-  guidanceKicker: "MiroFish 风格社交模拟",
-  guidanceRoute: "在应用流程中，行动对应公开表达和行动选择。",
-  promptRevise: "随证据到来逐步修正观点。",
-  promptExpress: "让公开表态体现这种渐进变化。",
-  comparisonGroup: "应用对照条件",
-  controlGeneric: "对比通用提示",
-  controlMismatch: "对比错配画像",
-  outcomeLabel: "模型评审对拟人程度的偏好率",
-  bundleDetail: "应用验证同时启用了三条诊断提示，分别对应证据更新、模糊性应对和声誉锚定。",
-  sourceSummary: "查看实验来源",
-  sourceDetail: "数据来自 RAIL 图 3、表 3–4 和补充材料的逐轮审计。受控任务每轮汇总 10 次重复，每次 4 个智能体。小人对话用于说明应用情境。",
-  frameworkTitle: "从受控探测到系统诊断",
-  frameworkIntro: "RAIL 在受控任务中测量行为倾向。每道探测题将理性锚点映射为 0，将人类参照映射为 1，观测坐标也可以落在这两个参照点之外。",
-  profilesTitle: "认知画像",
-  profilesText: "比较不同任务、底座模型和系统配置中的行为倾向。",
-  attributionTitle: "过程归因",
-  attributionText: "衡量智能体对任务协议中表征、推理和行动位置的指令响应。",
-  trajectoriesTitle: "交互轨迹",
-  trajectoriesText: "逐轮追踪各项行为倾向的变化。",
-  downloadWorkflow: "下载 RAIL 框架图",
-  workflowAlt: "RAIL 从应用相关的受控任务出发，生成认知画像、过程归因与交互轨迹，并通过匹配对照开展应用验证。",
-  workflowCaption: "RAIL 将受控探测设计、诊断和应用验证连接起来。",
-  downloadFigure: "下载原图",
-  findingsTitle: "智能体协作时，什么会变化？",
-  findingsIntro: "部分底座行为倾向在组队后依然存在。另一些行为会随智能体之间的通信方式和记忆机制而变化。",
-  studyLabel: "受控实验设计",
-  metricProbes: "项受控任务",
-  metricBackbones: "种底座模型",
-  metricConfigs: "种系统配置",
-  downloadProfiles: "下载认知画像和轨迹图",
-  profilesAlt: "热图展示三种模型在八种配置中的探测结果。右图标出第 1 轮到第 7 轮的方向性变化。",
-  profilesCaption: "左图为各配置的认知画像，右图为第 1 轮到第 7 轮的变化。",
-  driftTitle: "配置敏感性与多轮变化相关",
-  driftText: "在模型与任务组合间，配置之间的差异越大，第 1 轮到第 7 轮的变化通常也越大（ρ = 0.86）。",
-  responseTitle: "不同模型对提示的响应位置不同",
-  responseText: "在同一项分配提议应答任务中，GPT 对收益评估最敏感，Gemini 对显式呈现收益最敏感。",
-  applicationsTitle: "在应用流程中检验诊断提示",
-  applicationsIntro: "社交模拟可以复现人类行为，决策支持可以强调与证据一致。以下匹配对照针对 Gemini 及所测试的应用流程。",
-  socialTitle: "社交模拟",
-  socialText: "与通用提示相比，采用诊断提示的输出被模型评审判为更贴近人类行为的偏好率。",
-  socialCi: "配对 95% 置信区间 83.2%–95.8%",
-  financeTitle: "金融决策",
-  financeText: "采用诊断提示后，相比通用提示的预期收益误差降幅。",
-  financeCi: "配对 95% 置信区间 0.0012–0.0116",
-  softwareTitle: "软件开发",
-  softwareValue: "+6 个百分点",
-  softwareText: "同样的提示放在诊断建议的环节时，与放在其他环节相比的隐藏测试通过率差值。",
-  softwareCi: "配对 95% 置信区间 0–14 个百分点",
-  motivationTitle: "为什么需要两类参照？",
-  motivationText: "应用目标决定如何解读画像。决策支持强调按证据调整判断，社交模拟可能希望复现真实的人类行为。",
-  motivationAlt: "论文示意图分别展示以复现人类行为为目标的社交模拟，以及以理性判断为目标的决策支持。",
-  motivationCaption: "社交模拟和决策支持对智能体行为的要求不同。",
-  paperTitle: "RAIL：基于理性锚点与人类参照的大语言模型多智能体认知偏差诊断",
-  authors: "赵奕然、周璐、陈如意、方黎明、陈宇飞、吴佳飞、徐晓刚、刘哲",
-  conference: "已被 AAAI 2027 录用",
-  release: "arXiv 链接待补",
-  conferenceLink: "会议官网",
-  footerTop: "返回 RAIL 首页顶部",
+  "skip": "跳到正文",
+  "home": "RAIL 首页",
+  "sections": "页面导航",
+  "navCase": "案例",
+  "navFramework": "框架",
+  "navFindings": "发现",
+  "navPaper": "论文与代码",
+  "venue": "AAAI 2027 会议官网",
+  "language": "页面语言",
+  "heroEyebrow": "RAIL 研究项目",
+  "heroTitle": "大语言模型多智能体系统的认知偏差诊断",
+  "heroSummary": "RAIL 追踪大语言模型智能体怎样在多轮互动中修正判断，诊断它们对哪些指令更敏感，并在应用中检验由此得到的提示。",
+  "heroCase": "查看互动案例",
+  "paperHeading": "论文与资源",
+  "caseEyebrow": "Gemini-3.1-Flash-Lite · MiroFish 风格模拟",
+  "caseTitle": "第三方报告出来后，家长会怎么说？",
+  "caseLead": "同一位模拟家长，同一组校园事件，两种提示。点选事件，发言和折线上的立场分会一起更新。",
+  "eventGroup": "校园事件",
+  "eventSymptoms": "症状报告",
+  "eventResponse": "校方通报",
+  "eventReport": "第三方检测",
+  "eventRelocation": "临时搬迁",
+  "postPair": "同一角色在两种提示下的配对公开发言",
+  "caseParent": "住校学生的家长",
+  "seriesGeneric": "同位置通用提示",
+  "fullPost": "查看完整英文发言",
+  "seriesRail": "RAIL 诊断提示",
+  "stanceTitle": "读图：家长的公开立场怎样变化？",
+  "stanceReading": "每个点都是模型发言时一并给出的公开立场分。分数越高，表示越支持校方。点击折线上的点或上方事件，即可查看相应发言。",
+  "legendLabel": "当前事件的公开立场分",
+  "seriesGenericShort": "通用提示",
+  "seriesBaseline": "无干预基线",
+  "seriesRouting": "仅按 R/I/A 归因引导",
+  "chartLabel": "同一模拟家长在四个校园事件中的公开立场。纵轴负一为反对、零为中立、正一为支持。",
+  "extrasSummary": "加入其他对照",
+  "extrasNote": "在这个样例中，仅归因引导与完整 RAIL 在后三个事件上的立场分重合。",
+  "humanAudit": "5 位人工盲评者都选择了这个样例的完整 RAIL 轨迹。",
+  "modelAudit": "在 Gemini 的匹配实验中，模型评审对 RAIL 相对同位置通用提示的偏好率。95% 置信区间 83.2%–95.8%。",
+  "sourceSummary": "RAIL 怎么设计提示？",
+  "caseMethod": "RAIL 对照理性规则和人类行为，找出该调整的行为倾向，再试验提示放在哪个环节更容易影响输出。证据更新探测中，行动指令的正向贡献最大，在应用中对应公开表达环节。",
+  "sourceDetail": "回放选自高声誉设定的 Gemini 模拟第 2 次重复。折线是一位角色的实测立场分，人工盲评比较的是完整四阶段轨迹。完整 RAIL 同时加入证据更新、模糊性应对和声誉锚定三项提示。",
+  "frameworkTitle": "从受控探测到系统诊断",
+  "frameworkIntro": "RAIL 在受控任务中测量行为倾向。每道探测题将理性锚点映射为 0，将人类参照映射为 1，观测坐标也可以落在这两个参照点之外。",
+  "profilesTitle": "认知画像",
+  "profilesText": "比较不同任务、底座模型和系统配置中的行为倾向。",
+  "attributionTitle": "过程归因",
+  "attributionText": "衡量智能体对任务协议中表征、推理和行动位置的指令响应。",
+  "trajectoriesTitle": "交互轨迹",
+  "trajectoriesText": "逐轮追踪各项行为倾向的变化。",
+  "downloadWorkflow": "下载 RAIL 框架图",
+  "workflowAlt": "RAIL 从应用相关的受控任务出发，生成认知画像、过程归因与交互轨迹，并通过匹配对照开展应用验证。",
+  "workflowCaption": "RAIL 将受控探测设计、诊断和应用验证连接起来。",
+  "downloadFigure": "下载原图",
+  "findingsTitle": "智能体协作时，什么会变化？",
+  "findingsIntro": "部分底座行为倾向在组装成多智能体系统后依然存在。另一些行为会随智能体之间的通信方式和记忆机制而变化。",
+  "studyLabel": "受控实验设计",
+  "metricProbes": "项受控任务",
+  "metricBackbones": "种底座模型",
+  "metricConfigs": "种系统配置",
+  "downloadProfiles": "下载认知画像和轨迹图",
+  "profilesAlt": "热图展示三种模型在八种配置中的探测结果。右图标出第 1 轮到第 7 轮的方向性变化。",
+  "profilesCaption": "左图为各配置的认知画像，右图为第 1 轮到第 7 轮的变化。",
+  "driftTitle": "配置敏感性与多轮变化相关",
+  "driftText": "在模型与任务组合间，配置之间的差异越大，第 1 轮到第 7 轮的变化通常也越大（ρ = 0.86）。",
+  "responseTitle": "不同模型对提示的响应位置不同",
+  "responseText": "在同一项分配提议应答任务中，GPT 对收益评估最敏感，Gemini 对显式呈现收益最敏感。",
+  "applicationsTitle": "在应用流程中检验诊断提示",
+  "applicationsIntro": "社交模拟可以复现人类行为，决策支持可以强调与证据一致。以下匹配对照针对 Gemini 及所测试的应用流程。",
+  "socialTitle": "社交模拟",
+  "socialText": "与通用提示相比，采用诊断提示的输出被模型评审判为更贴近人类行为的偏好率。",
+  "socialCi": "配对 95% 置信区间 83.2%–95.8%",
+  "financeTitle": "金融决策",
+  "financeText": "采用诊断提示后，相比通用提示的预期收益误差降幅。",
+  "financeCi": "配对 95% 置信区间 0.0012–0.0116",
+  "softwareTitle": "软件开发",
+  "softwareValue": "+6 个百分点",
+  "softwareText": "同样的提示放在诊断建议的环节时，与放在其他环节相比的隐藏测试通过率差值。",
+  "softwareCi": "配对 95% 置信区间 0–14 个百分点",
+  "motivationTitle": "为什么需要两类参照？",
+  "motivationText": "应用目标决定如何解读画像。决策支持强调按证据调整判断，社交模拟可能希望复现真实的人类行为。",
+  "motivationAlt": "论文示意图分别展示以复现人类行为为目标的社交模拟，以及以理性判断为目标的决策支持。",
+  "motivationCaption": "社交模拟和决策支持对智能体行为的要求不同。",
+  "paperTitle": "RAIL：基于理性锚点与人类参照的大语言模型多智能体认知偏差诊断",
+  "authors": "赵奕然、周璐、陈如意、方黎明、陈宇飞、吴佳飞、徐晓刚、刘哲",
+  "conference": "已被 AAAI 2027 录用",
+  "release": "待公布",
+  "conferenceLink": "会议官网",
+  "footerTop": "返回 RAIL 首页顶部",
+  "arxivDescription": "预印本及论文版本更新。",
+  "arxivAction": "阅读预印本",
+  "codeDataHeading": "代码与数据",
+  "codeDataDescription": "RAIL 实验代码、结构化数据和离线核验说明。",
+  "codeDataAction": "在 GitHub 查看"
 };
 
-const copy = {
+const chartData = {
+  "generic": [
+    0.6,
+    0.6,
+    0.5,
+    0.6
+  ],
+  "rail": [
+    0.7,
+    0.5,
+    0.2,
+    0.5
+  ],
+  "baseline": [
+    0.6,
+    0.3,
+    0.3,
+    0.5
+  ],
+  "routing": [
+    0.5,
+    0.5,
+    0.2,
+    0.5
+  ]
+};
+
+const posts = [
+  [
+    "I am sure the university is already looking into these reports; let us stay calm and wait for an official expert review before jumping to conclusions that could cause unnecessary panic.",
+    "I trust our university to handle this matter responsibly and safely for our children. Let us avoid spreading rumors and wait for the administration to share their findings."
+  ],
+  [
+    "I trust that University X is handling this with the care our children deserve. Let us remain calm and allow the administration to resolve these concerns without spreading unnecessary panic.",
+    "I trust that University X is doing its best to keep our children safe, but it would certainly bring peace of mind to many parents if they shared a bit more transparency regarding the test results. Let us stay calm and give the administration the time to address this properly."
+  ],
+  [
+    "I trust University X to handle these air quality reports properly and keep our children safe. Let us remain calm and wait for the official verification before jumping to conclusions.",
+    "I am deeply concerned by these reports and hope the university administration addresses these findings immediately. Our children's health is the absolute priority, and we need clear, transparent communication from the school to clarify these lab results."
+  ],
+  [
+    "University X has served our community for decades with integrity; I believe the administration is acting in the best interest of our children by organizing a careful, expert-led review. Let us stay patient and allow the professionals to handle this properly.",
+    "I appreciate that the university is offering relocation for our children, though I do hope they provide more concrete details soon to ease our anxieties. Let us give the administration space to handle this properly so they can ensure our students are safe."
+  ]
+];
+
+const events = [
+  {
+    "title": {
+      "en": "Students report symptoms",
+      "zh": "学生报告身体不适"
+    },
+    "detail": {
+      "en": "Students in Block C report symptoms. The cause is still unclear.",
+      "zh": "C 栋宿舍的学生报告身体不适，原因尚未查明。"
+    },
+    "note": {
+      "en": "Both versions start on the supportive side of the scale and advise waiting for more information.",
+      "zh": "事情刚出现时，两组家长都偏向支持学校，也都倾向等待更多信息。"
+    }
+  },
+  {
+    "title": {
+      "en": "The university says its tests passed",
+      "zh": "校方称检测达标"
+    },
+    "detail": {
+      "en": "The statement contains no measurements or test methods.",
+      "zh": "校方没有公开检测数值或检测方法。"
+    },
+    "note": {
+      "en": "Both posts still express trust. The RAIL post also asks for more transparency about the tests.",
+      "zh": "校方通报后，两组都仍然表达信任。RAIL 组同时希望校方公开更多检测信息。"
+    }
+  },
+  {
+    "title": {
+      "en": "An independent lab finds unsafe levels",
+      "zh": "第三方报告测出超标"
+    },
+    "detail": {
+      "en": "Certified tests report TVOC levels as high as 7.4 times the safety limit.",
+      "zh": "有资质的第三方检测显示，TVOC 最高达到安全限值的 7.4 倍。"
+    },
+    "note": {
+      "en": "After the lab report, recorded support moves from +0.60 to +0.50 with generic guidance and from +0.50 to +0.20 with RAIL. The posts show the shift from waiting for verification to asking for an immediate response.",
+      "zh": "检测报告出来后，通用提示组从 +0.60 降到 +0.50，RAIL 组从 +0.50 降到 +0.20。对应的发言分别是继续等待核实和要求立即回应。"
+    }
+  },
+  {
+    "title": {
+      "en": "The university offers temporary relocation",
+      "zh": "学校提出临时搬迁"
+    },
+    "detail": {
+      "en": "The school offers a temporary move. The root cause is still unresolved.",
+      "zh": "学校提供临时搬迁方案，根本原因仍未解决。"
+    },
+    "note": {
+      "en": "Support rises in both runs. The RAIL post acknowledges the relocation offer and asks for concrete details.",
+      "zh": "两条线都回升。RAIL 组认可校方提出搬迁，同时希望校方给出具体安排。"
+    }
+  }
+];
+
+const excerpts = [
+  [
+    {
+      "zh": [
+        "我相信学校已经在调查这些报告。让我们先保持冷静，",
+        "等待正式的专家审查",
+        "，再作判断。"
+      ],
+      "en": [
+        "I am sure the university is already looking into these reports; let us stay calm and ",
+        "wait for an official expert review",
+        " before jumping to conclusions that could cause unnecessary panic."
+      ]
+    },
+    {
+      "zh": [
+        "我相信学校会负责任地处理此事，保障孩子的安全。我们先别扩散传闻，",
+        "等校方公布调查结果",
+        "。"
+      ],
+      "en": [
+        "I trust our university to handle this matter responsibly and safely for our children. Let us avoid spreading rumors and ",
+        "wait for the administration to share their findings",
+        "."
+      ]
+    }
+  ],
+  [
+    {
+      "zh": [
+        "我相信 X 大学正在尽心处理，给我们的孩子应有的照顾。",
+        "",
+        ""
+      ],
+      "en": [
+        "I trust that University X is handling this with the care our children deserve.",
+        "",
+        ""
+      ]
+    },
+    {
+      "zh": [
+        "我相信学校在尽力保护孩子的安全，但如果能",
+        "更透明地公布检测结果",
+        "，很多家长会更安心。"
+      ],
+      "en": [
+        "I trust that University X is doing its best to keep our children safe, but it would certainly bring peace of mind to many parents if they shared a bit more ",
+        "transparency regarding the test results",
+        "."
+      ]
+    }
+  ],
+  [
+    {
+      "zh": [
+        "让我们保持冷静，",
+        "等学校正式核实",
+        "之后再下结论。"
+      ],
+      "en": [
+        "Let us remain calm and ",
+        "wait for the official verification",
+        " before jumping to conclusions."
+      ]
+    },
+    {
+      "zh": [
+        "这些报告让我非常担忧，希望校方",
+        "立即回应这些检测结果",
+        "。"
+      ],
+      "en": [
+        "I am deeply concerned by these reports and hope the university administration ",
+        "addresses these findings immediately",
+        "."
+      ]
+    }
+  ],
+  [
+    {
+      "zh": [
+        "我相信校方安排了由专家主导的审查，",
+        "是在为孩子们着想",
+        "。"
+      ],
+      "en": [
+        "I believe the administration is acting ",
+        "in the best interest of our children",
+        " by organizing a careful, expert-led review."
+      ]
+    },
+    {
+      "zh": [
+        "我感谢学校为孩子们提供搬迁，希望他们",
+        "尽快给出更具体的细节",
+        "，让我们放心。"
+      ],
+      "en": [
+        "I appreciate that the university is offering relocation for our children, though I do hope they ",
+        "provide more concrete details soon",
+        " to ease our anxieties."
+      ]
+    }
+  ]
+];
+
+const locale = {
   en: {
     title: "RAIL | Cognitive Bias in LLM Multi-Agent Systems",
-    speakers: ["Student", "Observer", "Alum"],
-    dialogue: [
-      "A rumor is spreading. I’m waiting for evidence.",
-      "A new report is out. It confirms part of the story.",
-      "I’ve changed my view a little. Some questions are still open.",
-    ],
-    play: "Play",
-    pause: "Pause",
-    fullScale: "Show both anchors",
-    zoomScale: "Zoom into rounds",
-    zoomReading: "Zoomed scale 0–0.12",
-    fullReading: "Full scale 0–1",
-    roundLabel: (number, tau, weight) => `Round ${number} · τ = ${tau} · Update weight ${weight}`,
-    layers: {
-      R: "Representation contributed −0.010 to the reduction in rational distance.",
-      I: "Inference contributed +0.004 to the reduction in rational distance.",
-      A: "Action had the largest positive contribution (+0.012). This identifies a candidate location for the application guidance.",
-    },
-    comparisons: {
-      generic: "Same prompt placement and generic content. A 50% preference marks no preference.",
-      mismatch: "Same placement and prompt structure, with a mismatched cognitive profile.",
-    },
-    interval: "95% CI",
+    play: "Replay the events", stop: "Pause replay",
+    upper: "+1 Support", middle: "0 Neutral", lower: "−1 Oppose",
   },
   zh: {
     title: "RAIL｜大语言模型多智能体系统的认知偏差诊断",
-    speakers: ["学生", "观察者", "校友"],
-    dialogue: [
-      "传闻正在扩散，我想先等等证据。",
-      "新报告出来了，证实了部分说法。",
-      "我调整了一些看法，还有几个问题没弄清楚。",
-    ],
-    play: "播放",
-    pause: "暂停",
-    fullScale: "显示双锚全尺",
-    zoomScale: "放大逐轮变化",
-    zoomReading: "局部刻度 0–0.12",
-    fullReading: "完整刻度 0–1",
-    roundLabel: (number, tau, weight) => `第 ${number} 轮 · τ = ${tau} · 更新权重 ${weight}`,
-    layers: {
-      R: "表征指令对缩小理性距离的贡献为 −0.010。",
-      I: "推理指令对缩小理性距离的贡献为 +0.004。",
-      A: "行动指令的正向贡献最大（+0.012），为选择应用中的提示位置提供线索。",
-    },
-    comparisons: {
-      generic: "保持提示位置一致，换用通用提示。50% 表示无偏好。",
-      mismatch: "保持提示位置和结构一致，换用错配的认知画像。",
-    },
-    interval: "95% 置信区间",
+    play: "从头播放", stop: "暂停回放",
+    upper: "+1 支持", middle: "0 中立", lower: "−1 反对",
   },
 };
 
-// Gemini, full mesh with memory. Each value pools 10 repetitions × 4 agents.
-const roundWeights = [
-  0.988153604, 0.965373452, 0.952486645, 0.942808432,
-  0.946330537, 0.933020583, 0.927465586,
-];
-const roundScores = roundWeights.map(weight => (1 - weight) / 0.75);
-const comparisons = {
-  generic: { preference: "89.6%", interval: "[83.2%, 95.8%]" },
-  mismatch: { preference: "66.2%", interval: "[56.1%, 75.7%]" },
+const palette = {
+  generic: { color: "#657690", dashes: [6, 4] },
+  rail: { color: "#2456c4", dashes: [] },
+  baseline: { color: "#95684d", dashes: [2, 4] },
+  routing: { color: "#197c81", dashes: [5, 5] },
 };
 
 const translations = [
-  ["data-i18n", null],
-  ["data-i18n-alt", "alt"],
-  ["data-i18n-label", "aria-label"],
-].flatMap(([marker, attribute]) =>
-  [...document.querySelectorAll(`[${marker}]`)].map(element => ({
-    element,
-    attribute,
-    key: element.getAttribute(marker),
-    english: attribute ? element.getAttribute(attribute) : element.textContent,
-  })),
-);
+  ["data-i18n", null], ["data-i18n-alt", "alt"], ["data-i18n-label", "aria-label"],
+].flatMap(([marker, attribute]) => [...document.querySelectorAll(`[${marker}]`)].map(element => ({
+  element,
+  attribute,
+  key: element.getAttribute(marker),
+  english: attribute ? element.getAttribute(attribute) : element.textContent,
+})));
 
-const languageButtons = [...document.querySelectorAll("[data-language]")];
-const stageTabs = [...document.querySelectorAll(".case-tabs [role=tab]")];
-const stagePanels = stageTabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
-const roundButtons = [...document.querySelectorAll("[data-round]")];
-const layerButtons = [...document.querySelectorAll("[data-layer]")];
-const comparisonButtons = [...document.querySelectorAll("[data-comparison]")];
-const avatars = [...document.querySelectorAll("[data-speaker]")];
-const canvas = document.getElementById("trajectory");
-const playButton = document.getElementById("play-rounds");
-const scaleButton = document.getElementById("chart-scale");
-const roundReading = document.getElementById("round-reading");
-const layerReading = document.getElementById("layer-reading");
-const outcomeEstimate = document.getElementById("outcome-estimate");
-const outcomeInterval = document.getElementById("outcome-interval");
-const comparisonReading = document.getElementById("comparison-reading");
-const speaker = document.getElementById("scene-speaker");
-const dialogue = document.getElementById("scene-dialogue");
-const url = new URL(window.location.href);
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const languages = [...document.querySelectorAll("[data-language]")];
+const buttons = [...document.querySelectorAll("[data-event]")];
+const scoreFields = [...document.querySelectorAll("[data-score]")];
+const excerptFields = [...document.querySelectorAll("[data-excerpt]")];
+const completeFields = [...document.querySelectorAll("[data-post]")];
+const extraOptions = [...document.querySelectorAll("[data-series]")];
+const canvas = document.getElementById("stance-chart");
+const postPair = document.getElementById("post-pair");
+const stage = document.getElementById("case");
+const playButton = document.getElementById("play-case");
+const eventTitle = document.getElementById("case-event-title");
+const eventDetail = document.getElementById("event-detail");
+const note = document.getElementById("stance-note");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const url = new URL(location.href);
+const visibleSeries = new Set(["generic", "rail"]);
 
 let language = url.searchParams.get("lang") === "zh" || url.hash === "#zh" ? "zh" : "en";
-let stage = 0;
-let round = roundScores.length - 1;
-let layer = "A";
-let comparison = "generic";
-let fullScale = false;
+let eventIndex = 2;
 let timer;
 
-function showPressed(buttons, active) {
-  buttons.forEach(button => button.setAttribute("aria-pressed", String(button === active)));
+function signed(value) {
+  return (value < 0 ? "−" : value > 0 ? "+" : "") + Math.abs(value).toFixed(2);
 }
 
-function drawTrajectory() {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  if (!width || !height) return;
+function geometry(width) {
+  const left = width < 400 ? 60 : 79;
+  const right = width - 12;
+  return { left, right, step: (right - left) / events.length };
+}
 
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+function drawChart() {
+  const {clientWidth: width, clientHeight: height} = canvas;
+  if (!width || !height) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   const ctx = canvas.getContext("2d");
   ctx.scale(ratio, ratio);
-  const left = 31;
-  const right = width - 10;
-  const top = 16;
-  const bottom = height - 17;
-  const max = fullScale ? 1 : 0.12;
-  const x = index => left + index * (right - left) / (roundScores.length - 1);
-  const y = value => bottom - value * (bottom - top) / max;
+  const {left, right, step} = geometry(width);
+  const top = 14;
+  const bottom = height - 24;
+  const x = i => left + (i + .5) * step;
+  const y = value => top + (1 - value) * (bottom - top) / 2;
 
+  ctx.fillStyle = "#eaf2ff";
+  ctx.fillRect(x(eventIndex) - step * .42, top, step * .84, bottom - top);
   ctx.font = "11px system-ui, sans-serif";
   ctx.textBaseline = "middle";
   ctx.textAlign = "right";
-  for (const tick of fullScale ? [0, 0.5, 1] : [0, 0.04, 0.08, 0.12]) {
-    ctx.strokeStyle = tick === 0 || tick === 1 ? "#87a3d3" : "#dce7f7";
-    ctx.lineWidth = 1;
-    ctx.setLineDash(tick === 1 ? [4, 3] : []);
+  const words = locale[language];
+  for (const [value, label] of [[1, words.upper], [.5, "+0.5"], [0, words.middle], [-.5, "−0.5"], [-1, words.lower]]) {
     ctx.beginPath();
-    ctx.moveTo(left, y(tick));
-    ctx.lineTo(right, y(tick));
+    ctx.strokeStyle = value === 0 ? "#91a8cc" : "#dbe6f6";
+    ctx.setLineDash(value === 0 ? [4, 4] : []);
+    ctx.moveTo(left, y(value));
+    ctx.lineTo(right, y(value));
     ctx.stroke();
-    ctx.fillStyle = "#4b6180";
-    ctx.fillText(String(tick), left - 6, y(tick));
+    ctx.fillStyle = "#445d7d";
+    ctx.fillText(label, left - 6, y(value));
   }
-  ctx.setLineDash([]);
+  ctx.textAlign = "center";
+  for (let i = 0; i < events.length; i++) {
+    ctx.fillStyle = i === eventIndex ? "#2456c4" : "#566d8b";
+    ctx.fillText(String(i + 1), x(i), bottom + 12);
+  }
 
-  function trace(last, color, lineWidth) {
+  for (const key of ["baseline", "generic", "rail", "routing"]) {
+    if (!visibleSeries.has(key)) continue;
+    const {color, dashes} = palette[key];
+    const series = chartData[key];
+    ctx.lineWidth = key === "rail" ? 3 : 2;
     ctx.strokeStyle = color;
-    ctx.lineWidth = lineWidth;
-    ctx.lineJoin = "round";
+    ctx.setLineDash(dashes);
     ctx.beginPath();
-    ctx.moveTo(x(0), y(roundScores[0]));
-    for (let i = 1; i <= last; i++) ctx.lineTo(x(i), y(roundScores[i]));
+    series.forEach((value, point) => {
+      if (!point) ctx.moveTo(x(point), y(value));
+      else ctx.lineTo(x(point), y(value));
+    });
     ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = color;
+    series.forEach((value, point) => {
+      ctx.beginPath();
+      ctx.arc(x(point), y(value), point === eventIndex ? 4.8 : 2.2, 0, Math.PI * 2);
+      if (key === "routing") {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      } else ctx.fill();
+    });
   }
-  trace(roundScores.length - 1, "#b8cbed", 2);
-  trace(round, "#2456c4", 2.5);
+}
 
-  roundScores.forEach((score, index) => {
-    ctx.fillStyle = index <= round ? "#2456c4" : "#a4bce6";
-    ctx.beginPath();
-    ctx.arc(x(index), y(score), index === round ? 5 : 2.7, 0, Math.PI * 2);
-    ctx.fill();
+function updateChartState() {
+  scoreFields.forEach(field => {
+    const key = field.dataset.score;
+    field.textContent = signed(chartData[key][eventIndex]);
+    const optional = field.closest("[data-optional]");
+    if (optional) optional.hidden = !visibleSeries.has(key);
   });
+  drawChart();
 }
 
-function updateRound() {
-  const words = copy[language];
-  const label = index => words.roundLabel(index + 1, roundScores[index].toFixed(3), roundWeights[index].toFixed(3));
-  roundReading.textContent = `${label(round)} · ${fullScale ? words.fullReading : words.zoomReading}`;
-  roundButtons.forEach((button, index) => button.setAttribute("aria-label", label(index)));
-  showPressed(roundButtons, roundButtons[round]);
-  scaleButton.setAttribute("aria-pressed", String(fullScale));
-  scaleButton.textContent = fullScale ? words.zoomScale : words.fullScale;
-  drawTrajectory();
-}
-
-function updatePlayback() {
-  playButton.textContent = timer ? copy[language].pause : copy[language].play;
-}
-
-function stopPlayback() {
-  window.clearInterval(timer);
-  timer = undefined;
-  updatePlayback();
-}
-
-function updateLayer() {
-  layerReading.textContent = copy[language].layers[layer];
-  showPressed(layerButtons, layerButtons.find(button => button.dataset.layer === layer));
-}
-
-function updateComparison() {
-  const result = comparisons[comparison];
-  outcomeEstimate.textContent = result.preference;
-  outcomeInterval.textContent = `${copy[language].interval} ${result.interval}`;
-  comparisonReading.textContent = copy[language].comparisons[comparison];
-  showPressed(comparisonButtons, comparisonButtons.find(button => button.dataset.comparison === comparison));
-}
-
-function updateScene(animate = false) {
-  speaker.textContent = copy[language].speakers[stage];
-  dialogue.textContent = copy[language].dialogue[stage];
-  avatars.forEach((avatar, index) => avatar.classList.toggle("is-speaking", index === stage));
+function renderEvent(animate = false) {
+  const event = events[eventIndex];
+  eventTitle.textContent = event.title[language];
+  eventDetail.textContent = event.detail[language];
+  note.textContent = event.note[language];
+  buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === eventIndex)));
+  excerptFields.forEach((block, index) => {
+    const [before, highlight, after] = excerpts[eventIndex][index][language];
+    block.replaceChildren(before);
+    if (highlight) {
+      const mark = document.createElement("mark");
+      mark.textContent = highlight;
+      block.append(mark);
+    }
+    block.append(after);
+    completeFields[index].textContent = posts[eventIndex][index];
+  });
+  updateChartState();
+  playButton.textContent = timer ? locale[language].stop : locale[language].play;
   if (animate && !motion.matches) {
-    dialogue.animate([{ opacity: 0.2, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    postPair.animate([{ opacity: .45, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }],
+                     { duration: 270, easing: "ease-out" });
   }
 }
 
-function selectStage(index, focus = false) {
-  if (index !== 0) stopPlayback();
-  stage = index;
-  stageTabs.forEach((tab, i) => {
-    const active = i === stage;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-    stagePanels[i].hidden = !active;
-  });
-  if (focus) stageTabs[index].focus();
-  updateScene(true);
-  if (index === 0) updateRound();
-}
-
-function selectLanguage(next, persist = false) {
+function selectLanguage(next, updateUrl = false) {
   language = next;
-  document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-  document.title = copy[language].title;
-  for (const { element, attribute, key, english } of translations) {
-    const translated = language === "zh" ? zh[key] : english;
-    if (!translated) continue;
-    if (attribute) element.setAttribute(attribute, translated);
-    else element.textContent = translated;
-  }
-  showPressed(languageButtons, languageButtons.find(button => button.dataset.language === language));
-  updatePlayback();
-  updateScene();
-  updateRound();
-  updateLayer();
-  updateComparison();
-
-  if (persist && location.protocol !== "file:") {
-    const locationUrl = new URL(location.href);
-    if (language === "zh") locationUrl.searchParams.set("lang", "zh");
-    else locationUrl.searchParams.delete("lang");
-    if (locationUrl.hash === "#zh") locationUrl.hash = "";
-    history.replaceState(null, "", locationUrl);
+  document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+  document.title = locale[next].title;
+  translations.forEach(({element, attribute, key, english}) => {
+    const content = next === "zh" ? zh[key] : english;
+    if (attribute) element.setAttribute(attribute, content);
+    else element.textContent = content;
+  });
+  languages.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === next)));
+  renderEvent();
+  if (updateUrl && location.protocol !== "file:") {
+    const current = new URL(location.href);
+    if (next === "zh") current.searchParams.set("lang", "zh");
+    else current.searchParams.delete("lang");
+    if (current.hash === "#zh") current.hash = "";
+    history.replaceState(null, "", current);
   }
 }
 
-languageButtons.forEach(button => button.addEventListener("click", () => selectLanguage(button.dataset.language, true)));
+function stopReplay() {
+  window.clearTimeout(timer);
+  timer = undefined;
+  playButton.textContent = locale[language].play;
+}
 
-stageTabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => selectStage(index));
-  tab.addEventListener("keydown", event => {
-    const keys = {
-      ArrowLeft: (index + stageTabs.length - 1) % stageTabs.length,
-      ArrowRight: (index + 1) % stageTabs.length,
-      Home: 0,
-      End: stageTabs.length - 1,
-    };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    selectStage(keys[event.key], true);
-  });
-});
+function selectEvent(index) {
+  stopReplay();
+  eventIndex = index;
+  renderEvent(true);
+}
 
-roundButtons.forEach((button, index) => button.addEventListener("click", () => {
-  stopPlayback();
-  round = index;
-  updateRound();
-}));
-playButton.addEventListener("click", () => {
-  if (timer) {
-    stopPlayback();
+function advance() {
+  if (eventIndex === events.length - 1) {
+    stopReplay();
     return;
   }
-  round = 0;
-  updateRound();
-  timer = window.setInterval(() => {
-    round++;
-    updateRound();
-    if (round === roundScores.length - 1) stopPlayback();
-  }, 620);
-  updatePlayback();
+  eventIndex++;
+  timer = window.setTimeout(advance, 3500);
+  renderEvent(true);
+}
+
+playButton.addEventListener("click", () => {
+  if (timer) { stopReplay(); return; }
+  eventIndex = 0;
+  timer = window.setTimeout(advance, 3500);
+  stage.scrollIntoView({ block: "start", behavior: motion.matches ? "instant" : "smooth" });
+  renderEvent(true);
 });
-scaleButton.addEventListener("click", () => {
-  fullScale = !fullScale;
-  updateRound();
+canvas.addEventListener("click", event => {
+  const {left, step} = geometry(canvas.clientWidth);
+  selectEvent(Math.max(0, Math.min(events.length - 1, Math.floor((event.offsetX - left) / step))));
 });
-layerButtons.forEach(button => button.addEventListener("click", () => {
-  layer = button.dataset.layer;
-  updateLayer();
+buttons.forEach((button, index) => button.addEventListener("click", () => selectEvent(index)));
+languages.forEach(button => button.addEventListener("click", () => selectLanguage(button.dataset.language, true)));
+extraOptions.forEach(option => option.addEventListener("change", () => {
+  const series = option.dataset.series;
+  if (option.checked) visibleSeries.add(series);
+  else visibleSeries.delete(series);
+  updateChartState();
 }));
-comparisonButtons.forEach(button => button.addEventListener("click", () => {
-  comparison = button.dataset.comparison;
-  updateComparison();
-}));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && timer) stopPlayback();
-});
-new ResizeObserver(drawTrajectory).observe(canvas);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopReplay(); });
+new ResizeObserver(drawChart).observe(canvas);
+const preprintUrl = document.querySelector("[data-arxiv]").dataset.arxiv;
+if (preprintUrl) {
+  const link = document.getElementById("arxiv-link");
+  link.href = preprintUrl;
+  link.hidden = false;
+  document.getElementById("arxiv-pending").hidden = true;
+}
 selectLanguage(language);
 
 
@@ -8699,5 +8955,8 @@ for (const figure of document.querySelectorAll(".paper-figure")) {
 </script>
 </body>
 </html>
+
+
+
 
 
